@@ -402,7 +402,6 @@ async function boot() {
   }
   print(`<span class="sparkle-line">•𓂃˖˳·˖ ִֶָ ⋆<span class="n">★</span>⋆ ִֶָ˖·˳˖𓂃•</span>`);
   print(`<span class="sparkle-line">⋆⁺₊⋆ <span class="n">☀︎</span> ⋆⁺₊⋆   <span class="n">°❀</span>⋆.ೃ࿔*:･   ✮ ⋆ ˚｡<span class="n">𖦹</span> ⋆｡°✩</span>`);
-  print(`<div class="banner" aria-label="ILKIM">${BANNER}</div>`);
   print(`<span class="sparkle-line">.𖥔 ݁ ˖.⋆<span class="n">𝜗𝜚</span>.✦ ݁˖˙⋆<span class="n">✮</span>₊˚⊹⋆</span>`);
   print(
     `<span class="dim">Welcome to İlkim Dinç's CV terminal.</span> ` +
