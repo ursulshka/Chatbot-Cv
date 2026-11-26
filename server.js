@@ -11,7 +11,7 @@ const PUBLIC_DIR = path.join(__dirname, "public");
 const CV = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "cv.json"), "utf8"));
 
 // Önce GEMINI_MODEL ortam değişkeni denenir, olmazsa yedek modeller.
-const MODELS = [process.env.GEMINI_MODEL, "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"].filter(Boolean);
+const MODELS = [...new Set([process.env.GEMINI_MODEL, "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.1-flash-lite"].filter(Boolean))];
 
 const SYSTEM_PROMPT = `You are the assistant on İlkim Dinç's personal CV website. Visitors (mostly recruiters, professors and friends) ask questions about İlkim.
 
@@ -93,7 +93,7 @@ async function askGemini(messages) {
       headers: { "Content-Type": "application/json" },
       body,
     });
-    if (!r.ok && r.status !== 429 && model !== MODELS[MODELS.length - 1]) {
+    if (!r.ok && model !== MODELS[MODELS.length - 1]) {
       lastError = `Model hatası (${r.status}): ${model}`;
       console.error(lastError);
       continue; // sıradaki modeli dene
