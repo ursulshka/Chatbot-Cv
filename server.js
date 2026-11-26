@@ -11,7 +11,7 @@ const PUBLIC_DIR = path.join(__dirname, "public");
 const CV = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "cv.json"), "utf8"));
 
 // Önce GEMINI_MODEL ortam değişkeni denenir, olmazsa yedek modeller.
-const MODELS = [process.env.GEMINI_MODEL, "gemini-flash-latest", "gemini-2.5-flash"].filter(Boolean);
+const MODELS = [process.env.GEMINI_MODEL, "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"].filter(Boolean);
 
 const SYSTEM_PROMPT = `You are the assistant on İlkim Dinç's personal CV website. Visitors (mostly recruiters, professors and friends) ask questions about İlkim.
 
@@ -87,14 +87,15 @@ async function askGemini(messages) {
 
   let lastError;
   for (const model of MODELS) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(API_KEY)}`;
     const r = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": API_KEY },
+      headers: { "Content-Type": "application/json" },
       body,
     });
-    if (r.status === 404) {
-      lastError = `Model bulunamadı: ${model}`;
+    if (!r.ok && r.status !== 429 && model !== MODELS[MODELS.length - 1]) {
+      lastError = `Model hatası (${r.status}): ${model}`;
+      console.error(lastError);
       continue; // sıradaki modeli dene
     }
     const data = await r.json().catch(() => ({}));
