@@ -1,0 +1,52 @@
+{
+  "name": "İlkim Dinç",
+  "title": "Aspiring Frontend Developer",
+  "location": "Istanbul, Türkiye",
+  "email": "ilkimnaz20@gmail.com",
+  "github": "https://github.com/ursulshka",
+  "linkedin": "",
+  "about": "I'm a Management Information Systems student at Boğaziçi University. I build web interfaces with HTML, CSS, JavaScript and TypeScript, and I love bringing design and code together through my experience with Blender and Procreate. I'm looking for a frontend internship or junior role where I can contribute to a team and keep growing.",
+  "education": [
+    {
+      "school": "Boğaziçi University",
+      "degree": "B.S. in Management Information Systems",
+      "detail": "Expected graduation: 2029 · GPA: 3.30 / 4.00"
+    }
+  ],
+  "projects": [
+    {
+      "name": "B2B Platform Website",
+      "description": "Developed the frontend of a website for a business-to-business (B2B) platform.",
+      "tags": ["HTML", "CSS", "JavaScript"]
+    },
+    {
+      "name": "Oscilloscope Visualizer",
+      "description": "Built my own tool in Python that visualizes audio signals like an oscilloscope, combining signal processing, audio analysis and data visualization.",
+      "tags": ["Python", "NumPy", "SciPy", "Matplotlib", "Librosa", "Pandas"]
+    },
+    {
+      "name": "Millimeter-Accurate 3D Modeling",
+      "description": "Modeling real-world objects in Blender with millimeter precision and true-to-life proportions.",
+      "tags": ["Blender", "3D Modeling"]
+    }
+  ],
+  "skills": [
+    { "group": "Frontend", "items": ["HTML", "CSS", "JavaScript", "TypeScript"] },
+    { "group": "Programming", "items": ["Python", "NumPy", "SciPy", "Pandas", "Matplotlib", "Librosa"] },
+    { "group": "Systems", "items": ["Unix (basic)"] },
+    { "group": "Design & 3D", "items": ["Blender", "Procreate"] },
+    { "group": "Office", "items": ["Microsoft Excel"] }
+  ],
+  "languages": [
+    { "name": "Turkish", "level": "Native" },
+    { "name": "English", "level": "C1 (Advanced)" },
+    { "name": "Russian", "level": "A2 (Elementary)" }
+  ],
+  "interests": [
+    { "name": "Computational design", "note": "Generating form through algorithms and parametric rules, using code as a design tool." },
+    { "name": "Virtual environments", "note": "Rebuilding the real world faithfully in 3D and designing digital spaces you can walk through." },
+    { "name": "Philosophy of language", "note": "Reading and thinking about how meaning is made and how language shapes thought." },
+    { "name": "Participatory architecture", "note": "Non-hierarchical approaches, such as anarchist architecture, where people design and reshape their spaces together." }
+  ],
+  "experience": "No professional work experience yet. I'm actively looking for internship and junior opportunities."
+}
